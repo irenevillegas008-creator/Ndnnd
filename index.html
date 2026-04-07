@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Libro Delantero</title>
+
+<style>
+body {
+  margin: 0;
+  background: #111;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.scene {
+  width: 350px;
+  height: 500px;
+  perspective: 1500px;
+}
+
+.book {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.cover {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  transform-origin: left;
+  transition: transform 1s;
+  z-index: 2;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #222;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-y: auto;
+}
+
+.book.open .cover {
+  transform: rotateY(-160deg);
+}
+
+.btn {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #00c3ff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: white;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+  <div class="book" id="book">
+
+    <!-- PORTADA -->
+    <div class="cover" onclick="openBook()">
+      <img src="portada.jpg">
+    </div>
+
+    <!-- PÁGINA 1 -->
+    <div class="page" id="page1">
+      <h2>⚡ RAPIDEZ DEL DELANTERO</h2>
+      <p>
+La rapidez es clave para un delantero. No solo es correr rápido, sino reaccionar antes que los defensas.
+
+🔥 TIP: Haz desmarques constantes  
+⚡ EJERCICIOS: Sprint, zig-zag, reacción  
+💪 ENTRENAMIENTO: 3 veces por semana  
+⚠️ PRO: Aprende cuándo correr
+      </p>
+      <button class="btn" onclick="nextPage()">Siguiente ➡️</button>
+    </div>
+
+    <!-- PÁGINA 2 -->
+    <div class="page" id="page2" style="display:none;">
+      <h2>🎯 DISPARO</h2>
+      <p>
+El disparo es tu arma principal.
+
+🔥 TIP: Observa al portero  
+⚡ EJERCICIOS: 30 tiros diarios  
+⚠️ PRO: Mantén la calma
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openBook() {
+  document.getElementById("book").classList.add("open");
+}
+
+function nextPage() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "block";
+}
+</script>
+
+</body>
+  </html>
